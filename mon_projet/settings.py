@@ -10,10 +10,25 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from .env file
+env = environ.Env()
+
+environ.Env.read_env(BASE_DIR/'.env')
+
+
+# installation de GDAL et GEOS pour Django en local sur Windows
+GDAL_LIBRARY_PATH = r'C:/OSGeo4W/bin/gdal309.dll'
+GEOS_LIBRARY_PATH = r'C:/OSGeo4W/bin/geos_c.dll'
+#  environnement variable pour le chemin de la librairie GDAL
+os.environ['GDAL_DATA'] = r'C:/OSGeo4W/apps/share/gdal'
+os.environ['PROJ_LIB'] = r'C:/OSGeo4W/share/proj'
 
 
 # Quick-start development settings - unsuitable for production
@@ -23,7 +38,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-=0k5=4ck+-2dp4j1ulj=o_2@_nkxvm)@o@$62po5m-q@^qt$5i'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env('DEBUG', default=True)
 
 ALLOWED_HOSTS = []
 
@@ -37,8 +52,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.gis', # partie geospatiale de Django
+    'leaflet', # pour l'affichage des cartes
     'mon_application',
     'django_extensions',
+    'django_bootstrap5',
 ]
 
 MIDDLEWARE = [
@@ -76,8 +94,14 @@ WSGI_APPLICATION = 'mon_projet.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # 'ENGINE': 'django.db.backends.postgresql',
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        # 'NAME': 'projet_django_L3',
+        'NAME': env('DB_NAME'),
+        'USER': env('DB_USER'),
+        'PASSWORD': env('DB_PASSWORD'),
+        'HOST': env('DB_HOST'),
+        'PORT': env('DB_PORT'),
     }
 }
 
@@ -122,3 +146,31 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+#leaflet setting
+
+LEAFLET_CONFIG = {
+    'SPATIAL_EXTENT': (-11, 11,-18.5,18),
+    'ATTRIBUTION_PREFIX': 'Sowelhaz@gmail.com',
+    'FORCE_IMAGE_PATH':True,
+    'MINIMAP': False,
+
+    'TILES': [('ESRI Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{'attribution': 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community','maxZoom': 18}),
+              ('Google Satellite', 'http://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {'attribution': 'Google Satellite','maxZoom': 20}),
+              ('Terrain', 'http://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {'attribution': 'Google Terrain','maxZoom': 20}),
+            ('OpenstreetsMap','https://tile.openstreetmap.org/{z}/{x}/{y}.png', {"maxZoom": 19,"attribution": '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',})
+    
+    ],
+
+    # 'SRID': 4326, # See http://spatialreference.org
+
+    'DEFAULT_CENTER': (15,-15),
+    'DEFAULT_ZOOM':10,
+    # 'MIN_ZOOM': 3,
+    'MAX_ZOOM': 18,
+    'DEFAULT_PRECISION': 6,
+    'NO_GLOBALS' : True,
+    'RESET_VIEW':False,
+    
+}

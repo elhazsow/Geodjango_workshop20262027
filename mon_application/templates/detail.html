@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+   {% block title%}{{ etablissement.nom|upper }}{% endblock %}
+
+    {% block content %}
+    <h1>{{ etablissement.nom }}</h1>
+    <p>Catégorie: {{ etablissement.categorie.nom }}</p>
+    <!-- Ajoutez d'autres détails selon vos besoins -->
+    {% endblock %}
+    
