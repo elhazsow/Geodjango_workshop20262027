@@ -156,7 +156,8 @@ LEAFLET_CONFIG = {
     'FORCE_IMAGE_PATH':True,
     'MINIMAP': False,
 
-    'TILES': [('ESRI Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{'attribution': 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community','maxZoom': 18}),
+    'TILES': [('OpenTopoMap','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {'maxZoom': 17,'attribution': 'Map data: &copy; OpenStreetMap contributors'}),
+            ('ESRI Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{'attribution': 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community','maxZoom': 18}),
               ('Google Satellite', 'http://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {'attribution': 'Google Satellite','maxZoom': 20}),
               ('Terrain', 'http://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {'attribution': 'Google Terrain','maxZoom': 20}),
             ('OpenstreetsMap','https://tile.openstreetmap.org/{z}/{x}/{y}.png', {"maxZoom": 19,"attribution": '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',})
