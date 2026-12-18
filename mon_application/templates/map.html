@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% load leaflet_tags %}
 
 {% block title %}Map View{% endblock %}
@@ -10,27 +11,27 @@
 {% block content %}
     <div id="map" style="height: 500px;"></div>
     {{ etablissements_json|json_script:"etablissements" }}
-    <script>
+    <script src="{% static 'js/map.js' %}">
         
-        const etablissements = JSON.parse(document.getElementById('etablissements').textContent);
-        console.log(etablissements); // Vérifiez les données dans la console du navigateur
+        // const etablissements = JSON.parse(document.getElementById('etablissements').textContent);
+        // console.log(etablissements); // Vérifiez les données dans la console du navigateur
         
     </script>
     <script>
-       
-        window.addEventListener('map:init', function(e) {
-            const map = e.detail.map;
-            // Initialisation de la carte
-            const etablissementsGeoJSON = L.geoJSON(JSON.parse(etablissements), {
-                onEachFeature: function (feature, layer) {
-                    const nom = feature.properties.nom;
-                    layer.bindPopup(`<b>${nom}</b>`);
-                }
-            }).addTo(map);
-            map.fitBounds(etablissementsGeoJSON.getBounds()); 
+     
+    //   window.addEventListener('map:init', function(e) {
+    //         const map = e.detail.map;
+    //         // Initialisation de la carte
+    //         const etablissementsGeoJSON = L.geoJSON(JSON.parse(etablissements), {
+    //             onEachFeature: function (feature, layer) {
+    //                 const nom = feature.properties.nom;
+    //                 layer.bindPopup(`<b>${nom}</b>`);
+    //             }
+    //         }).addTo(map);
+    //         map.fitBounds(etablissementsGeoJSON.getBounds()); 
                 
             
-        })
+    //     })  
     </script>
     {% leaflet_map "map" %}
 {% endblock %}

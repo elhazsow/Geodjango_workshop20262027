@@ -1,5 +1,4 @@
 from mon_application.models import Etablissement,Categorie
-from django.contrib.gis.gdal import DataSource
 from django.contrib.gis.utils import LayerMapping
 from pathlib import Path
 
@@ -10,7 +9,8 @@ layer_mapping = {
     "geom": "POINT",
     "commune": {"nom": "CCRCA"},
     }
-sante_shp = Path(__file__).parent / 'data' / 'sante_thies' / 'sante_thies.shp'
+sante_shp = Path(__file__).parent / 'data' / 'Sante_thies' / 'sante_thies.shp'
+
 def run():
     
     # Créer les catégories d'établissements si elles n'existent pas déjà
