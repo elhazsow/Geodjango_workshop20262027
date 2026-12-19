@@ -4,6 +4,7 @@ from mon_application.models import Commune, Etablissement
 from .forms import EtablissementForm,EtablissementModelForm
 from django.shortcuts import redirect
 from django.core.paginator import Paginator
+from django.http import HttpResponse, JsonResponse
 
 # Create your views here.
 
@@ -46,3 +47,36 @@ def map_view(request):
     communes_json=serializers.serialize('geojson', communes, geometry_field='geom')
     etablissements_json=serializers.serialize('geojson', etablissements, geometry_field='geom')
     return render(request, 'map.html', {'etablissements_json': etablissements_json, 'communes_json': communes_json})
+
+
+
+
+
+def geojson_data(request):
+    geojson={
+    "type": "FeatureCollection",
+    "features": []
+        }
+    etablissements = Etablissement.objects.select_related('categorie').all()
+    
+    for eta in etablissements:
+        geojson['features'].append({
+        "type": "Feature",
+        "properties": {
+            "nom":eta.nom,
+            "categorie_nom":eta.categorie.nom,
+            
+            },
+        "geometry": {
+            "type": "Point",
+            "coordinates": [
+            eta.geom.x,
+            eta.geom.y
+            ]
+        }
+        })
+        
+    return JsonResponse(geojson,json_dumps_params={
+    "ensure_ascii": False
+})
+ 
